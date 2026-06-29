@@ -1,0 +1,78 @@
+{
+  "name": "token-estimate",
+  "displayName": "Token 预估",
+  "description": "选中文本，一键预估 Token 数量。兼容 GPT-4、Claude 等主流 LLM。",
+  "version": "0.1.0",
+  "publisher": "token-estimate",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/token-estimate-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "token",
+    "tokenizer",
+    "llm",
+    "gpt",
+    "claude",
+    "token count"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "token-estimate.estimateFromSelection",
+        "title": "预估 Token 数量"
+      },
+      {
+        "command": "token-estimate.showDetailPanel",
+        "title": "Token 预估：查看详情"
+      },
+      {
+        "command": "token-estimate.estimateClipboard",
+        "title": "Token 预估：预估剪贴板内容"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "token-estimate.estimateFromSelection",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@100"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "token-estimate.estimateFromSelection",
+        "key": "alt+t",
+        "mac": "alt+t",
+        "when": "editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "esbuild": "^0.19.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

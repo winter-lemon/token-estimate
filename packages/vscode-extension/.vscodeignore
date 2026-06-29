@@ -1,0 +1,9 @@
+.vscode/**
+node_modules/**
+src/**
+tsconfig.json
+esbuild.config.mjs
+.gitignore
+plan.md
+**/*.ts
+!dist/**
