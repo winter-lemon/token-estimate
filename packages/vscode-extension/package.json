@@ -1,8 +1,9 @@
 {
-  "name": "token-estimate",
-  "displayName": "Token 预估",
-  "description": "选中文本，一键预估 Token 数量。兼容 GPT-4、Claude 等主流 LLM。",
+  "name": "token-estimate-vscode",
+  "displayName": "AI 用量计算器",
+  "description": "选中文本，一键估算 AI 调用成本。兼容 GPT-4、Claude 等主流模型。",
   "version": "0.1.0",
+  "private": true,
   "publisher": "token-estimate",
   "license": "MIT",
   "icon": "icon.png",
@@ -62,17 +63,18 @@
     ]
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "node esbuild.config.mjs",
-    "watch": "node esbuild.config.mjs --watch",
-    "package": "vsce package",
-    "lint": "eslint src --ext ts"
+    "compile": "node esbuild.config.cjs",
+    "watch": "node esbuild.config.cjs --watch",
+    "package": "vsce package"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/node": "^20.0.0",
-    "typescript": "^5.3.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
     "esbuild": "^0.19.0",
-    "@vscode/vsce": "^2.22.0"
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^3.4.0"
   }
 }
